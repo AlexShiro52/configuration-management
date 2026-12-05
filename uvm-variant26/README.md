@@ -74,3 +74,14 @@ cat build/copy.xml
   <cell address="22">15</cell>
 </memory>
 ```
+
+## Проверка побитового ИЛИ
+
+```sh
+./run.sh asm examples/bit_or.yaml build/bit_or.bin
+./run.sh run build/bit_or.bin build/bit_or.xml --range 39 39
+cat build/bit_or.xml
+```
+
+Команда `[or, 9, 15]` читает ячейку 25 (значение 10), берёт 5 со стека и записывает 15 в ячейку 39.
+В двоичной записи это `1010 | 0101 = 1111`. Разные базы и смещения позволяют проверить порядок операндов.

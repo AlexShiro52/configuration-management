@@ -108,6 +108,11 @@ def execute(binary):
             elif code == WRITE:
                 value = stack.pop()
                 memory[stack.pop()] = value
+            elif code == OR:
+                dest_offset, src_offset = args
+                first = memory.get(stack.pop() + src_offset, 0)
+                second = stack.pop()
+                memory[stack.pop() + dest_offset] = first | second
         except IndexError as error:
             raise ValueError(f"байт {offset}: пустой стек") from error
     return memory

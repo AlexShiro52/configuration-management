@@ -53,3 +53,8 @@ class MachineTests(unittest.TestCase):
         memory = vm.execute(b"".join(map(vm.encode, vm.parse(source))))
         for start in (10, 20):
             self.assertEqual([memory[start + i] for i in range(3)], [4, 8, 15])
+
+    def test_or_offsets_and_stack_order(self):
+        source = (EXAMPLES / "bit_or.yaml").read_text()
+        memory = vm.execute(b"".join(map(vm.encode, vm.parse(source))))
+        self.assertEqual(memory, {25: 10, 39: 15})
