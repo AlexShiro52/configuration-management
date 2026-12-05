@@ -1,0 +1,29 @@
+"""Проверка формата команд, машинного кода и исполнения программ."""
+
+import unittest
+from pathlib import Path
+
+from src import main as vm
+
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+SPEC = [(160, 670), (69, 34), (166,), (82, 9, 15)]
+
+
+class MachineTests(unittest.TestCase):
+    """Проверки по контрольным данным варианта 26."""
+
+    def test_spec_fields(self):
+        program = vm.parse((EXAMPLES / "spec.yaml").read_text())
+        self.assertEqual(program, SPEC)
+        self.assertEqual(vm.fields(program[-1]), "A=82, B=9, C=15")
+
+    def test_invalid_operands(self):
+        for row in ([], ["jump"], ["push", True], ["push", -1],
+                    ["push", 1 << 22], ["read", 64], ["write", 0], ["or", 1]):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                vm.instruction(row)
+
+    def test_boundaries(self):
+        self.assertEqual(vm.instruction(["push", 4194303]), (160, 4194303))
+        self.assertEqual(vm.instruction(["or", 0, 63]), (82, 0, 63))
