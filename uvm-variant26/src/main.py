@@ -50,12 +50,30 @@ def fields(command):
     return ", ".join(f"{key}={value}" for key, value in zip("ABC", command))
 
 
+def encode(command):
+    """Упаковать поля команды в пять байт, начиная с младшего."""
+    code, *args = command
+    word = code
+    shift = OPCODE_BITS
+    for value, width in zip(args, WIDTHS[code]):
+        word |= value << shift
+        shift += width
+    return word.to_bytes(WORD_BYTES, "little")
+
+
 def assemble(args):
     """Прочитать и проверить программу ассемблера."""
     program = parse(args.source.read_text(encoding="utf-8"))
-    if args.test:
-        for command in program:
+    binary = bytearray()
+    for command in program:
+        packet = encode(command)
+        binary.extend(packet)
+        if args.fields:
             print(fields(command))
+        if args.test:
+            print(", ".join(f"0x{byte:02X}" for byte in packet))
+    args.output.write_bytes(binary)
+    print(f"Размер файла: {len(binary)} байт")
 
 
 def main():
@@ -66,6 +84,7 @@ def main():
     asm.add_argument("source", type=Path, help="исходный файл YAML")
     asm.add_argument("output", type=Path, help="выходной двоичный файл")
     asm.add_argument("--test", action="store_true", help="показать команды")
+    asm.add_argument("--fields", action="store_true", help="показать поля")
     asm.set_defaults(action=assemble)
     args = cli.parse_args()
     try:

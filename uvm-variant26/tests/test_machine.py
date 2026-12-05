@@ -27,3 +27,8 @@ class MachineTests(unittest.TestCase):
     def test_boundaries(self):
         self.assertEqual(vm.instruction(["push", 4194303]), (160, 4194303))
         self.assertEqual(vm.instruction(["or", 0, 63]), (82, 0, 63))
+
+    def test_control_bytes(self):
+        expected = ("a09e020000", "4522000000", "a600000000", "52c9030000")
+        self.assertEqual([vm.encode(cmd).hex() for cmd in SPEC],
+                         list(expected))
