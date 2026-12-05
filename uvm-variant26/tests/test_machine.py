@@ -32,3 +32,24 @@ class MachineTests(unittest.TestCase):
         expected = ("a09e020000", "4522000000", "a600000000", "52c9030000")
         self.assertEqual([vm.encode(cmd).hex() for cmd in SPEC],
                          list(expected))
+
+    def test_decoding(self):
+        for command in SPEC:
+            self.assertEqual(vm.decode(vm.encode(command)), command)
+
+    def test_corrupt_binary(self):
+        for packet in ("", "a00000", "ff00000000", "a600000001"):
+            with self.subTest(packet=packet), self.assertRaises(ValueError):
+                vm.decode(bytes.fromhex(packet))
+
+    def test_empty_stack(self):
+        for command in ((vm.READ, 0), (vm.WRITE,)):
+            with self.subTest(cmd=command), self.assertRaisesRegex(
+                    ValueError, "пустой стек"):
+                vm.execute(vm.encode(command))
+
+    def test_copy_array(self):
+        source = (EXAMPLES / "copy.yaml").read_text()
+        memory = vm.execute(b"".join(map(vm.encode, vm.parse(source))))
+        for start in (10, 20):
+            self.assertEqual([memory[start + i] for i in range(3)], [4, 8, 15])
