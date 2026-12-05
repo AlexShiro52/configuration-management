@@ -120,6 +120,8 @@ def main():
     args = parser.parse_args()
     try:
         data = translate(args.input.read_text(encoding="utf-8"))
+        if args.output.exists() and args.input.samefile(args.output):
+            raise ConfigError("входной и выходной файлы должны различаться")
         args.output.write_bytes(data + b"\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
