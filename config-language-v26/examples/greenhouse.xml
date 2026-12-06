@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <dict>
+    <entry name="Greenhouse">
+      <dict>
+        <entry name="zone_1">
+          <dict>
+            <entry name="targets">
+              <dict>
+                <entry name="temperature">
+                  <number>24.50</number>
+                </entry>
+                <entry name="moisture">
+                  <number>.65</number>
+                </entry>
+              </dict>
+            </entry>
+            <entry name="watering_hours">
+              <list>
+                <number>6.0</number>
+                <number>18.0</number>
+              </list>
+            </entry>
+          </dict>
+        </entry>
+        <entry name="zone_2">
+          <dict>
+            <entry name="targets">
+              <dict>
+                <entry name="temperature">
+                  <number>24.50</number>
+                </entry>
+                <entry name="moisture">
+                  <number>.65</number>
+                </entry>
+              </dict>
+            </entry>
+            <entry name="watering_hours">
+              <list>
+                <number>7.0</number>
+                <number>19.0</number>
+              </list>
+            </entry>
+          </dict>
+        </entry>
+      </dict>
+    </entry>
+  </dict>
+</config>

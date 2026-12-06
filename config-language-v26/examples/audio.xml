@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config>
+  <dict>
+    <entry name="sample_rate">
+      <number>48000.0</number>
+    </entry>
+    <entry name="channels">
+      <list>
+        <dict>
+          <entry name="bands">
+            <list>
+              <number>125.0</number>
+              <number>1000.0</number>
+              <number>8000.0</number>
+            </list>
+          </entry>
+          <entry name="gain_db">
+            <list>
+              <number>0.0</number>
+              <number>0.0</number>
+              <number>0.0</number>
+            </list>
+          </entry>
+        </dict>
+        <dict>
+          <entry name="bands">
+            <list>
+              <number>125.0</number>
+              <number>1000.0</number>
+              <number>8000.0</number>
+            </list>
+          </entry>
+          <entry name="gain_db">
+            <list>
+              <number>.50</number>
+              <number>1.25</number>
+              <number>.75</number>
+            </list>
+          </entry>
+        </dict>
+      </list>
+    </entry>
+  </dict>
+</config>
