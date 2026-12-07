@@ -12,6 +12,8 @@ CODES = {"push": PUSH, "read": READ, "write": WRITE, "or": OR}
 WIDTHS = {PUSH: (22,), READ: (6,), WRITE: (), OR: (6, 6)}
 OPCODE_BITS = 8
 WORD_BYTES = 5
+MIN_OPERAND = 0
+MIN_ADDRESS = 0
 
 
 def instruction(row):
@@ -26,9 +28,10 @@ def instruction(row):
     if len(args) != len(widths):
         raise ValueError(f"{name} требует операндов: {len(widths)}")
     for value, width in zip(args, widths):
-        if type(value) is not int or not 0 <= value < 1 << width:
-            raise ValueError(f"операнд {name} должен быть целым 0.."
-                             f"{(1 << width) - 1}")
+        upper_bound = 1 << width
+        if type(value) is not int or not MIN_OPERAND <= value < upper_bound:
+            raise ValueError(f"операнд {name} должен быть целым "
+                             f"{MIN_OPERAND}..{upper_bound - 1}")
     return (code, *args)
 
 
@@ -121,7 +124,7 @@ def execute(binary):
 def interpret(args):
     """Выполнить файл и записать выбранный диапазон памяти в XML."""
     start, end = args.addresses
-    if not 0 <= start <= end:
+    if not MIN_ADDRESS <= start <= end:
         raise ValueError("нужен диапазон 0 <= начало <= конец")
     memory = execute(args.source.read_bytes())
     root = xml.Element("memory", start=str(start), end=str(end))
